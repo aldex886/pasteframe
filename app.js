@@ -162,11 +162,18 @@ function resetSource(example) {
 }
 el('clear').onclick = () => { resetSource(false); el('code').focus(); };
 el('sample').onclick = () => resetSource(true);
+// Read the selection before the browser collapses it on replacement.
+let replacingSample = false;
+el('code').onbeforeinput = ({target}) => {
+  replacingSample = target.selectionStart === 0 &&
+    target.selectionEnd === sample.length && target.value === sample;
+};
 el('code').oninput = () => {
-  if (el('title').value === 'group-by.js') {
-    el('title').value = '';
-    if (el('focusLines').value === '6-7') el('focusLines').value = '';
-  }
+  if (!replacingSample) return;
+  replacingSample = false;
+  el('crop').value = '';
+  if (el('title').value === 'group-by.js') el('title').value = '';
+  if (el('focusLines').value === '6-7') el('focusLines').value = '';
 };
 document.addEventListener('input', refresh);
 refresh();
