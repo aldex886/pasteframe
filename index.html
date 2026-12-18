@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Pasteframe · Code to PNG</title>
+<meta name="description" content="Turn a snippet into a crisp code image, crop to the relevant lines and highlight what matters. Works offline.">
+<link rel="stylesheet" href="style.css">
+<script defer src="frame.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<div class="logo"><span aria-hidden="true">✳</span> Pasteframe</div>
+<a href="https://github.com/aldex886/pasteframe">GitHub ↗</a>
+</header>
+<main>
+<section class="bar">
+<h1>Code to image</h1>
+<div class="actions"><button id="copy" type="button">Copy image</button><button id="download" type="button">Download PNG ↓</button></div>
+</section>
+<div class="workspace">
+<section class="left">
+<div id="stage">
+<canvas id="preview" aria-label="Preview of the selected source lines"></canvas>
+</div>
+<div class="meta"><span id="size"></span><span id="status" role="status">Ready</span></div>
+<details id="excerpt">
+<summary>Text for readers</summary>
+<div class="row"><label for="plain">Visible code only</label><button type="button" id="copyText">Copy code</button></div>
+<textarea id="plain" rows="5" readonly spellcheck="false"></textarea>
+</details>
+<article>
+<div class="row"><label for="code">Source</label><div><button class="text" id="sample">Example</button><button class="text" id="clear">Clear</button></div></div>
+<textarea autocomplete="off" autocapitalize="off" spellcheck="false" id="code" placeholder="Paste a snippet here…" rows="10">function groupBy(items, key) {
+  const groups = new Map()
+
+  for (const item of items) {
+    const name = key(item)
+    if (!groups.has(name)) groups.set(name, [])
+    groups.get(name).push(item)
+  }
+
+  return groups
+}</textarea>
+</article>
+</section>
+<aside>
+<h2>Frame settings</h2>
+<label for="title">Window title</label>
+<input id="title" type="text" maxlength="80" value="group-by.js" placeholder="Optional">
+<fieldset>
+<legend>Theme</legend>
+<div class="swatches">
+<label><input type="radio" name="theme" value="Ember" checked><span></span>Ember</label>
+<label><input type="radio" name="theme" value="Tide"><span></span>Tide</label>
+<label><input type="radio" name="theme" value="Iris"><span></span>Iris</label>
+<label><input type="radio" name="theme" value="Paper"><span></span>Paper</label>
+</div>
+</fieldset>
+<div class="row"><label for="font">Font size</label><output for="font" id="fontValue"></output></div>
+<input id="font" type="range" min="13" max="30" value="18">
+<div class="row"><label for="pad">Padding</label><output for="pad" id="padValue"></output></div>
+<input id="pad" type="range" min="0" max="96" step="4" value="52">
+<div class="row toggle"><label for="numbers">Line numbers</label><input type="checkbox" id="numbers" checked></div>
+<hr>
+<label for="crop">Crop to lines</label>
+<input id="crop" type="text" placeholder="All lines, or e.g. 2-8" autocomplete="off">
+<label for="focusLines">Highlight lines</label>
+<input id="focusLines" type="text" placeholder="e.g. 2, 4-6" value="6-7" autocomplete="off">
+<p>Use the original line numbers, even after cropping.</p>
+</aside>
+</div>
+<footer>Rendered on this device. Review your image for private data before sharing.</footer>
+</main>
+</body>
+</html>
